@@ -26,7 +26,12 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Change Notifier')),
-      body: const Column(children: [Text('Trocar tema do aplicativo')]),
+      body: Column(
+        children: [
+          Text('Trocar tema do aplicativo'),
+          Switch(value: false, onChanged: (value) {}),
+        ],
+      ),
     );
   }
 }
