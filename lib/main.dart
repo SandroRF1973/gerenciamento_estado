@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:gerenciamento_estado/presentation/controllers/theme_controller.dart';
 
 void main() {
   runApp(const MyApp());
 }
+
+final ThemeController themeController = ThemeController();
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -10,7 +13,12 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'Flutter Demo', theme: ThemeData.light(), home: const MyHomePage(), debugShowCheckedModeBanner: false);
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: themeController.isDarkTheme ? ThemeData.dark() : ThemeData.light(),
+      home: const MyHomePage(),
+      debugShowCheckedModeBanner: false,
+    );
   }
 }
 
@@ -22,7 +30,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  bool isDarkTheme = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,10 +40,9 @@ class _MyHomePageState extends State<MyHomePage> {
           children: [
             Text('Trocar tema do aplicativo'),
             Switch(
-              value: false,
+              value: themeController.isDarkTheme,
               onChanged: (value) {
-                isDarkTheme = value;
-                setState(() {});
+                themeController.toggleTheme();
               },
             ),
           ],
